@@ -1,0 +1,30 @@
+A implementação da camada base (CORE)
+- É onde estará o código "abstrato" que irá servir para qualquer entidade como produto, cliente, pedido.
+- Contém código genérico, reutilizável e base do sistema. Pode ser reaproveitado em múltiplos projetos sem alterações.
+
+A implementação do (DOMAIN)
+- Contém a implementação específica de cada projeto ou módulo, como "Produto", "Cliente", "Pedido", etc. Depende do Core, mas não o contrário.
+
+ESTRUTURA DE PASTAS E EXEMPLO DE USO:
+
+src/main/java/com/exemplo/crudtemplate
+│
+├── core      <-- Código reutilizável (framework interno)
+│   ├── controller
+│   │   └── BaseController.java
+│   ├── model
+│   │   └── BaseEntity.java
+│   ├── repository
+│   │   └── BaseRepository.java
+│   └── service
+│       └── BaseService.java
+│
+└── domain    <-- Implementações específicas do projeto
+    └── produto
+        ├── Produto.java
+        ├── ProdutoController.java
+        ├── ProdutoRepository.java
+        └── ProdutoService.java
+
+Essa separação segue os princípios de Clean Architecture e Domain-Driven Design (DDD), mantendo o sistema organizado em camadas claras e com responsabilidades bem definidas.
+Isso garante que o código seja fácil de entender, testar e evoluir, além de refletir de forma fiel as regras e conceitos do negócio.

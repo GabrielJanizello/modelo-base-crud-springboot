@@ -1,0 +1,12 @@
+DTO significa "Objeto de Transferência de Dados". A regra de ouro no desenvolvimento de APIs é: Nunca exponha sua Entidade do banco de dados (o seu Usuario.java) diretamente para a internet.
+Se você fizer isso, um usuário mal-intencionado poderia enviar um JSON tentando forçar o ID dele para 1 ou tentar mudar o createdAt da conta dele.
+Os DTOs são como "formulários" estritos. Eles definem exatamente o que a sua API aceita receber e o que ela vai devolver, nem um campo a mais, nem um a menos.
+Para os DTOs, vamos usar um recurso moderno do Java chamado record. Ele cria classes imutáveis automaticamente, nos poupando de escrever getters, setters e construtores.
+
+
+Resumo do Fluxo com DTOs
+O Postman envia um JSON: {"login": "gabriel", "password": "123"}.
+O Spring Boot pega esse JSON e transforma magicamente no nosso AuthenticationDTO.
+Nosso Controller lê os dados do DTO de forma segura, verifica no banco, e gera o Token.
+Nosso Controller coloca o token dentro do LoginResponseDTO e o Spring Boot transforma isso de volta em JSON para devolver ao Postman.
+Tudo limpo e seguro, sem expor a sua tabela do PostgreSQL!
